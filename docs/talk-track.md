@@ -4,7 +4,7 @@ Each `##` heading is one presenter step. Presenter mode shows them in order. Nam
 
 ## This is an index
 
-Start with the banner. This page opens links and summarizes content; it makes no calls of its own, holds no tenant and no credential, and nothing leaves this machine. The labs it links to run separately, each with its own simulation banner. If a customer asks "is that your tenant", the answer is no.
+Start with the Mock modal that opens the page. This page opens links and summarizes content; it makes no calls of its own, holds no tenant and no credential, and nothing leaves this machine. The labs it links to run separately, each with its own simulation banner. If a customer asks "is that your tenant", the answer is no.
 
 ## Show the family
 
