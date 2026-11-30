@@ -10,7 +10,7 @@ Catalog: none yet. No catalog row matches this app, so `docs/shelf-entry.json` h
 
 ## What is simulated
 
-**Mock mode (default, and the only mode).** Everything runs offline inside this app. The lab index, 21 feature cards, stories and talk track are content drawn from the shelf registry, Ping documentation and our own tests; there is no Privilege gateway, no tenant, no token and no sign-in behind them. Cards list what was not verified. The banner on every page says this, including in presenter mode.
+**Mock mode (default, and the only mode).** Everything runs offline inside this app. The lab index, 21 feature cards, stories and talk track are content drawn from the shelf registry, Ping documentation and our own tests; there is no Privilege gateway, no tenant, no token and no sign-in behind them. Cards list what was not verified. The Mock modal that opens the page says this (once per browser session, shared `mode-modal`).
 
 **Live mode.** This app has none. It has no tenant or provider to connect to. The Live button is shown on every page so the mode is always visible, but it is disabled, and the server refuses `MODE=live` and a live request.
 
@@ -57,11 +57,11 @@ If the port is taken:
 
 ## Mock and live modes
 
-The header on every page has a **Mock / Live** toggle, and the banner shows the same mode. In mock mode nothing leaves the machine: a netguard refuses any non-loopback fetch or socket in the server process, the page's content security policy allows only this origin, and the fonts are bundled. `GET /api/netguard` runs the guard's self-test and reports the counters (`attempts`, `refused`, `sent`), which stay at zero. The test suite proves the guard by breaking it seven ways and checking that the self-test notices each one.
+The header on every page has a **Mock / Live** toggle, and the Mock modal that opens the page shows the same mode. In mock mode nothing leaves the machine: a netguard refuses any non-loopback fetch or socket in the server process, the page's content security policy allows only this origin, and the fonts are bundled. `GET /api/netguard` runs the guard's self-test and reports the counters (`attempts`, `refused`, `sent`), which stay at zero. The test suite proves the guard by breaking it seven ways and checking that the self-test notices each one.
 
 The Live button is disabled and its tooltip says why. `POST /api/mode` with `live` returns 409.
 
-**Presenter mode.** The Presenter button shows `docs/talk-track.md` one `##` step at a time, with the banner kept on screen. Arrow keys move between steps and Escape leaves. Your place is saved in the workspace.
+**Presenter mode.** The Presenter button shows `docs/talk-track.md` one `##` step at a time. Arrow keys move between steps and Escape leaves. Your place is saved in the workspace.
 
 **Stories and customer config.** Stories in `content/stories/` use `{{cast.<role>}}` tokens, resolved from `content/cast.json`; an undefined token fails the tests and the server's health. Copy `customer.config.example.json` to `customer.config.json` to set the product name, tagline, footer and to rename cast roles (`vocabulary`) for a room. No real customer name is shipped.
 

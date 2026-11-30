@@ -6,7 +6,8 @@ import StoriesPage from './pages/StoriesPage.jsx';
 import TopMenu, { applyFontSize } from './top-menu/TopMenu.jsx';
 import ShelfLink from "./components/ShelfLink.jsx";
 import VerifyMark from "./components/VerifyMark.jsx";
-import Banner from './components/Banner.jsx';
+import ModeModal from './mode-modal/ModeModal.jsx';
+import { MODE_LINES } from './modeLines.js';
 import Presenter from './components/Presenter.jsx';
 import { PAGES } from './data/pages.js';
 import { getJson, postJson } from './api.js';
@@ -132,7 +133,6 @@ export default function App() {
           ))}
         </nav>
       </header>
-      <Banner mode={info.mode} />
       <p className="note" aria-live="polite">
         {note || (info.liveAvailable ? '' : info.liveReason)}
       </p>
@@ -151,7 +151,8 @@ export default function App() {
           Reset this workspace
         </button>
       </footer>
-      {presenting ? <Presenter steps={talk} index={step} mode={info.mode} onIndex={goStep} onExit={() => setPresenting(false)} /> : null}
+      {presenting ? <Presenter steps={talk} index={step} onIndex={goStep} onExit={() => setPresenting(false)} /> : null}
+      <ModeModal mode="mock" lines={MODE_LINES} storageKey="psh-mode" />
     </div>
   );
 }
